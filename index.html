@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>firstbittess — Cookies &amp; Fudgy Brownies</title>
+    <meta name="description" content="Pesan online fudgy brownies, scoopable cookies, dan original cookies dari firstbittess (@firstbittess).">
+
+    <!-- Google Fonts: Fraunces / Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        butter: {
+                            50: '#FFFDF5',
+                            100: '#FAF4DC',
+                            200: '#F2E6B3', // Primary Whipped Butter
+                            300: '#E3D396', // Soft Border
+                            400: '#D4BE70',
+                        },
+                        crumble: {
+                            600: '#78503D',
+                            700: '#613E2E',
+                            800: '#4B2E21', // Primary Cookie Crumble
+                            900: '#3A2218', // Darker Hover
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+  @keyframes floatWave {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .menu-float-card {
+    animation: floatWave 3.5s ease-in-out infinite;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 12px rgba(75, 46, 33, 0.08);
+  }
+
+  /* Efek ombak: kartu ke-1, ke-2, ke-3 bergerak bergantian */
+  .menu-float-card:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  .menu-float-card:nth-child(3) {
+    animation-delay: 0.8s;
+  }
+
+  /* Saat kursor diarahkan: berhenti melayang sebentar & bayangan lebih tebal */
+  .menu-float-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 35px -5px rgba(75, 46, 33, 0.32), 0 10px 15px -6px rgba(75, 46, 33, 0.22);
+  }
+</style>
+    <style>
+        /* Kustomisasi scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2E6B3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B2E21;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3A2218;
+        }
+
+        /* Animasi halus */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-butter-200 text-crumble-800 font-sans antialiased selection:bg-crumble-800 selection:text-butter-200">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-butter-200/95 backdrop-blur-md border-b border-butter-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-butter-50 border border-butter-300 overflow-hidden flex items-center justify-center shadow-sm">
+                    <img src="logo.png" alt="logo firstbittess" class="w-full h-full object-cover"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden text-xl items-center justify-center w-full h-full bg-crumble-800 text-butter-200 font-serif font-bold">fb</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-serif font-extrabold text-xl sm:text-2xl text-crumble-800 tracking-tight">firstbittess</span>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-widest text-crumble-600 font-bold">Cookies &amp; Brownies</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-crumble-700">
+                <a href="#menu" class="hover:text-crumble-900 transition-colors">Menu</a>
+                <a href="#cara-pesan" class="hover:text-crumble-900 transition-colors">Cara Pesan</a>
+                <a href="https://wa.me/6282134029521" target="_blank" rel="noopener noreferrer" class="hover:text-crumble-900 transition-colors">WhatsApp</a>
+                <a href="https://www.instagram.com/firstbittess" target="_blank" rel="noopener noreferrer" class="hover:text-crumble-900 transition-colors flex items-center gap-1">
+                    <span>@firstbittess</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </nav>
+
+            <!-- Cart Button -->
+            <button onclick="openCart()" class="relative flex items-center gap-2 bg-crumble-800 hover:bg-crumble-900 text-butter-50 px-4 py-2.5 rounded-full text-sm font-bold shadow-md transition-all active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span class="hidden sm:inline">Keranjang</span>
+                <span id="navCartBadge" class="absolute -top-1.5 -right-1.5 bg-butter-50 text-crumble-800 text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center border-2 border-crumble-800 shadow-sm">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <a href="https://www.instagram.com/firstbittess" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-butter-50 border border-butter-300 shadow-sm text-xs sm:text-sm font-bold text-crumble-800 hover:bg-butter-100 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-crumble-800 animate-pulse"></span>
+                        Instagram: @firstbittess
+                    </a>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-crumble-800 leading-[1.12]">
+                        Sweet Moments with <br class="hidden sm:block">
+                        <span class="italic">firstbittess</span>
+                    </h1>
+
+                    <p class="text-crumble-700 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Fudgy brownies yang nyoklat banget, scoopable cookies hangat dalam cup, dan original cookies lembut. Freshly baked untuk menemani harimu!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-crumble-800 hover:bg-crumble-900 text-butter-50 font-bold shadow-lg shadow-crumble-800/20 transition-all active:scale-95 text-center">
+                            Lihat Menu &amp; Pesan
+                        </a>
+                        <a href="https://wa.me/6282134029521?text=Halo%20firstbittess!%20Saya%20mau%20tanya-tanya%20tentang%20pesanan." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-full bg-butter-50 hover:bg-butter-100 text-crumble-800 font-bold border-2 border-crumble-800 transition-all text-center flex items-center justify-center gap-2">
+                            <span>Chat WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust badges -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-crumble-700 font-bold">
+                        <div class="flex items-center gap-1.5"><span>✦</span> Freshly Baked</div>
+                        <div class="flex items-center gap-1.5"><span>✦</span> Made by Order</div>
+                        <div class="flex items-center gap-1.5"><span>✦</span> Bisa Ambil &amp; Kirim</div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-sm lg:max-w-none">
+                        <div class="bg-crumble-800 p-4 rounded-3xl shadow-2xl shadow-crumble-900/25 rotate-1 hover:rotate-0 transition-transform duration-500">
+                            <div class="aspect-square rounded-2xl bg-butter-100 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                                <img src="logo.png" alt="Logo firstbittess" class="w-48 h-48 object-contain mx-auto mb-3 rounded-2xl">
+                                <p class="font-serif font-extrabold text-2xl text-crumble-800">firstbittess</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-crumble-600 mt-1">Whipped Butter &amp; Cookie Crumble</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section id="menu" class="py-14 sm:py-20 bg-butter-50 border-y border-butter-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-3">
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-crumble-600">Menu Pilihan</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-crumble-800">Menu firstbittess</h2>
+                <p class="text-crumble-700 text-sm sm:text-base font-medium">
+                    Status ketersediaan menu diperbarui otomatis dari sistem kami. Pilih menu favoritmu dan masukkan ke keranjang.
+                </p>
+                <p id="menuStatusIndicator" class="text-xs font-semibold text-crumble-600 hidden"></p>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CARA PESAN ================= -->
+    <section id="cara-pesan" class="py-14 sm:py-20 bg-butter-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-crumble-600">Mudah &amp; Cepat</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-crumble-800">Cara Pemesanan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-butter-50 rounded-3xl p-7 border border-butter-300 shadow-sm text-center hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-crumble-800 text-butter-200 flex items-center justify-center text-2xl font-serif font-extrabold mb-5">1</div>
+                    <h3 class="font-serif font-bold text-xl text-crumble-800 mb-2">Pilih Menu Favorit</h3>
+                    <p class="text-crumble-700 text-sm leading-relaxed">Pilih Fudgy Brownies, Scoopable Cookies, atau Original Cookies dengan topping favoritmu.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-butter-50 rounded-3xl p-7 border border-butter-300 shadow-sm text-center hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-crumble-800 text-butter-200 flex items-center justify-center text-2xl font-serif font-extrabold mb-5">2</div>
+                    <h3 class="font-serif font-bold text-xl text-crumble-800 mb-2">Isi Form Pemesanan</h3>
+                    <p class="text-crumble-700 text-sm leading-relaxed">Lengkapi nama, nomor WhatsApp, metode ambil/kirim, tanggal pesanan, dan catatan jika ada.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-butter-50 rounded-3xl p-7 border border-butter-300 shadow-sm text-center hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-crumble-800 text-butter-200 flex items-center justify-center text-2xl font-serif font-extrabold mb-5">3</div>
+                    <h3 class="font-serif font-bold text-xl text-crumble-800 mb-2">Tercatat &amp; Konfirmasi</h3>
+                    <p class="text-crumble-700 text-sm leading-relaxed">Pesanan masuk ke database &amp; langsung diarahkan ke WhatsApp kami untuk konfirmasi ataupun bertanya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-crumble-800 text-butter-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+            <div>
+                <h3 class="font-serif font-extrabold text-2xl tracking-tight text-butter-50">firstbittess</h3>
+                <p class="text-butter-200/80 text-sm mt-1">Cookies &amp; Fudgy Brownies • 082134029521</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://wa.me/6282134029521" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-full bg-butter-200 hover:bg-butter-50 text-crumble-800 text-sm font-bold transition-colors">
+                    WhatsApp Admin
+                </a>
+                <a href="https://www.instagram.com/firstbittess" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-2.5 rounded-full bg-crumble-900 hover:bg-crumble-700 text-butter-100 text-sm font-bold transition-colors border border-butter-200/25">
+                    @firstbittess
+                </a>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-butter-200/15 text-center text-xs text-butter-200/60">
+            &copy; <span id="yearNow"></span> firstbittess. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+    <a href="https://wa.me/6282134029521?text=Halo%20firstbittess!%20Saya%20mau%20tanya%20tentang%20pesanan." target="_blank" rel="noopener noreferrer"
+       title="Chat WhatsApp firstbittess"
+       class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-crumble-800 hover:bg-crumble-900 text-butter-50 px-4 py-3 rounded-full shadow-xl border-2 border-butter-200 font-bold text-sm transition-transform hover:scale-105 active:scale-95">
+        <span class="text-lg">💬</span>
+        <span class="hidden sm:inline">admin</span>
+    </a>
+
+    <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-crumble-900/60 backdrop-blur-xs z-50 hidden transition-opacity opacity-0"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-butter-100 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 sm:p-6 bg-butter-50 border-b border-butter-300 flex items-center justify-between">
+            <div>
+                <h3 class="font-serif font-extrabold text-2xl text-crumble-800">Keranjang Kamu</h3>
+                <p id="cartItemCountText" class="text-xs font-semibold text-crumble-600 mt-0.5">0 item dipilih</p>
+            </div>
+            <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-butter-200 hover:bg-butter-300 flex items-center justify-center text-crumble-800 transition-colors" aria-label="Tutup keranjang">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Items) -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Diisi otomatis oleh JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 sm:p-6 bg-butter-50 border-t border-butter-300 space-y-4">
+            <div class="flex items-center justify-between text-crumble-800">
+                <span class="text-sm font-bold text-crumble-700">Total Pesanan</span>
+                <span id="cartSubtotal" class="font-serif font-extrabold text-2xl">Rp 0</span>
+            </div>
+            <button id="btnProceedCheckout" onclick="openCheckout()" disabled
+                    class="w-full py-3.5 rounded-full bg-crumble-800 hover:bg-crumble-900 disabled:bg-butter-300 disabled:text-crumble-700/60 disabled:cursor-not-allowed text-butter-50 font-bold shadow-md transition-all active:scale-95">
+                Lanjut ke Pemesanan
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= CHECKOUT MODAL ================= -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-crumble-900/65 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-butter-50 rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto border border-butter-300 animate-fade-in">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-butter-50/95 backdrop-blur px-6 py-4 border-b border-butter-300 flex items-center justify-between z-10 rounded-t-3xl">
+                <h3 class="font-serif font-extrabold text-2xl text-crumble-800">Form Pemesanan</h3>
+                <button onclick="closeCheckout()" class="w-9 h-9 rounded-full bg-butter-200 hover:bg-butter-300 flex items-center justify-center text-crumble-800 transition-colors" aria-label="Tutup form">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Form Body -->
+            <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+                <!-- Ringkasan Singkat -->
+                <div class="bg-butter-100 rounded-2xl p-4 border border-butter-300">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-crumble-600 mb-2">Ringkasan Pesanan</p>
+                    <div id="checkoutSummaryList" class="text-sm text-crumble-800 space-y-1 max-h-32 overflow-y-auto font-medium"></div>
+                    <div class="mt-3 pt-2.5 border-t border-butter-300 flex items-center justify-between font-extrabold text-crumble-800">
+                        <span>Total</span>
+                        <span id="checkoutTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Nama -->
+                <div>
+                    <label for="custName" class="block text-sm font-bold text-crumble-800 mb-1.5">Nama Lengkap <span class="text-red-600">*</span></label>
+                    <input type="text" id="custName" required placeholder="Contoh: Nadia Putri"
+                           class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800">
+                </div>
+
+                <!-- Nomor WA -->
+                <div>
+                    <label for="custPhone" class="block text-sm font-bold text-crumble-800 mb-1.5">Nomor WhatsApp <span class="text-red-600">*</span></label>
+                    <input type="tel" id="custPhone" required placeholder="Contoh: 081234567890"
+                           class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800">
+                </div>
+<!-- Metode Pembayaran -->
+<div class="mb-4">
+    <label class="block text-sm font-bold text-crumble-800 mb-2">Metode Pembayaran *</label>
+    <select id="paymentMethod" name="paymentMethod" required
+    onchange="document.getElementById('qrisBox').classList.toggle('hidden', this.value !== 'QRIS')"
+    class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white text-crumble-800 focus:outline-none focus:ring-2 focus:ring-crumble-800">
+    <option value="COD">COD (Bayar di Tempat)</option>
+    <option value="QRIS">QRIS (Scan Barcode)</option>
+</select>
+</div>
+
+<!-- Kotak Gambar QRIS (Otomatis muncul jika pilih QRIS) -->
+<div id="qrisBox" class="hidden mb-4 p-4 rounded-2xl bg-butter-100 border border-butter-300 text-center">
+    <p class="text-sm font-bold text-crumble-800 mb-2">Silakan Scan QRIS di bawah ini:</p>
+    <img src="qris.jpg" alt="QRIS firstbittess" class="w-60 max-w-full mx-auto rounded-xl border border-butter-300 shadow-sm">
+    <p class="text-xs text-crumble-800/80 mt-2">Setelah transfer, konfirmasi bukti bayar lewat WhatsApp ya!</p>
+</div>
+                <!-- Metode Pengambilan -->
+                <div>
+                    <label for="custMethod" class="block text-sm font-bold text-crumble-800 mb-1.5">Metode Pengambilan <span class="text-red-600">*</span></label>
+                    <select id="custMethod" onchange="toggleAddressField()" required
+                            class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800">
+                        <option value="Ambil Sendiri">Ambil Sendiri (Pick Up)</option>
+                        <option value="Kirim Kurir / Ojek Online">Kirim Kurir / Ojek Online</option>
+                    </select>
+                </div>
+
+                <!-- Alamat (muncul jika pilih kirim) -->
+                <div id="addressGroup" class="hidden">
+                    <label for="custAddress" class="block text-sm font-bold text-crumble-800 mb-1.5">Alamat Pengiriman Lengkap <span class="text-red-600">*</span></label>
+                    <textarea id="custAddress" rows="2" placeholder="Jalan, No. Rumah, Kecamatan, Kota..."
+                              class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800"></textarea>
+                </div>
+
+                <!-- Tanggal Pengambilan / Kirim -->
+                <div>
+                    <label for="custDate" class="block text-sm font-bold text-crumble-800 mb-1.5">Tanggal Ambil / Kirim <span class="text-red-600">*</span></label>
+                    <input type="date" id="custDate" required
+                           class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800">
+                </div>
+
+                <!-- Catatan -->
+                <div>
+                    <label for="custNote" class="block text-sm font-bold text-crumble-800 mb-1.5">Catatan Pesanan <span class="text-crumble-600 font-normal">(opsional)</span></label>
+                    <textarea id="custNote" rows="2" placeholder="Contoh: Tambah kartu ucapan..."
+                              class="w-full px-4 py-3 rounded-xl border border-butter-300 bg-white focus:outline-none focus:ring-2 focus:ring-crumble-800 text-sm text-crumble-800"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="btnSubmitOrder"
+                        class="w-full py-3.5 mt-2 rounded-full bg-crumble-800 hover:bg-crumble-900 text-butter-50 font-extrabold shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span>Kirim Pesanan &amp; Lanjut WA</span>
+                </button>
+                <p class="text-[11px] text-center text-crumble-600 font-medium">
+                    Pesanan masuk ke database &amp; langsung diarahkan ke WhatsApp kami untuk konfirmasi ataupun bertanya
+                </p>
+            </form>
+
+            <!-- Confirmation Screen -->
+            <div id="orderConfirmation" class="hidden p-7 text-center space-y-5">
+                <div class="w-16 h-16 mx-auto rounded-full bg-crumble-800 text-butter-200 flex items-center justify-center text-3xl font-bold">✓</div>
+                <div class="space-y-1">
+                    <h4 class="font-serif font-extrabold text-2xl text-crumble-800">Pesanan Berhasil!</h4>
+                    <p class="text-sm text-crumble-700">Terima kasih sudah memesan di <strong>firstbittess</strong>.</p>
+                </div>
+
+                <div class="bg-butter-100 rounded-2xl p-4 border border-butter-300 text-left text-sm space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-crumble-700">ID Pesanan</span>
+                        <span id="confirmOrderId" class="font-extrabold text-crumble-800">FB-0000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-crumble-700">Nama</span>
+                        <span id="confirmName" class="font-bold text-crumble-800">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-crumble-700">Total</span>
+                        <span id="confirmTotal" class="font-extrabold text-crumble-800">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                    <a id="btnConfirmWA" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 rounded-full bg-crumble-800 hover:bg-crumble-900 text-butter-50 font-extrabold shadow-md transition-all flex items-center justify-center gap-2">
+                        <span>Buka WhatsApp Sekarang</span>
+                    </a>
+                    <button onclick="resetAndCloseConfirmation()"
+                            class="w-full py-3 rounded-full bg-butter-200 hover:bg-butter-300 text-crumble-800 font-bold text-sm transition-colors">
+                        Kembali ke Beranda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATION ================= -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-crumble-800 text-butter-50 px-5 py-3 rounded-full shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Ditambahkan ke keranjang
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // ============================================================
+        // 1. KONFIGURASI TOKO
+        // ============================================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNnWzDQUQiwvDWVa0ZQeTjQzEUK-a-ad8WnBPivH4LF44hCkxEy81Rt3gZ3zNi6k0U/exec';
+        const ADMIN_WHATSAPP = '6282134029521';
+
+        // ============================================================
+        // 2. DATA MENU DEFAULT & TOPPING
+        // ============================================================
+       let MENU_ITEMS = [
+            {
+                id: 'fudgy-brownies',
+                name: 'Fudgy Brownies',
+                subtitle: '1 pax (5 pcs)',
+                price: 12000,
+                image: 'fudgy-brownies.png',
+                available: true,
+                desc: 'Brownies panggang dengan shiny crust di luar dan tekstur super fudgy, lembut, serta nyoklat di dalam.',
+                hasToppings: false
+            },
+            {
+                id: 'scoopable-cookies',
+                name: 'Scoopable Cookies',
+                subtitle: '1 pax (100g)',
+                price: 25000,
+                image: 'Scoopable Cookies.jpg',
+                available: true,
+                desc: 'Cookie lembut dalam aluminium foil cup, penuh chocochip lumer. Enak dinikmati hangat langsung disendok!',
+                hasToppings: false
+            },
+            {
+                id: 'original-cookies',
+                name: 'Original Cookies',
+                subtitle: 'Soft baked cookie',
+                price: 15000,
+                image: 'original-cookies.png',
+                available: true,
+                desc: 'Soft cookie klasik beraroma butter yang harum dengan potongan cokelat. Bisa tambah topping sesuai selera.',
+                hasToppings: true,
+                toppings: [
+                    { id: 'marshmallow', name: 'Marshmallow', price: 2000 },
+                    { id: 'chocolate', name: 'Chocolate', price: 3000 }
+                ]
+            }
+        ];
+        // State keranjang (menyimpan array item unik berdasarkan id + topping)
+        let cart = [];
+
+        function formatRupiah(amount) {
+            return 'Rp ' + Number(amount).toLocaleString('id-ID');
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('yearNow').textContent = new Date().getFullYear();
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('custDate');
+            dateInput.min = today;
+            dateInput.value = today;
+
+            renderMenu();
+            updateCartUI();
+            fetchMenuStatus(); // Ambil status available YES/NO dari Google Sheets
+        });
+
+        // Ambil ketersediaan menu dari tab "Menu" di Google Sheets (doGet)
+        async function fetchMenuStatus() {
+            const isDemoMode = !GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_URL_WEB_APP');
+            if (isDemoMode) return;
+
+            const indicator = document.getElementById('menuStatusIndicator');
+            try {
+                indicator.textContent = 'Memeriksa ketersediaan menu...';
+                indicator.classList.remove('hidden');
+
+                const res = await fetch(GOOGLE_SCRIPT_URL);
+                if (!res.ok) throw new Error('Gagal fetch status menu');
+                const data = await res.json();
+
+                if (data && Array.isArray(data.menu)) {
+                    MENU_ITEMS = MENU_ITEMS.map(item => {
+                        const row = data.menu.find(m => String(m.id).trim() === item.id);
+                        if (row) {
+                            const isAvail = String(row.available).trim().toUpperCase() === 'YES';
+                            return {
+                                ...item,
+                                name: row.name || item.name,
+                                price: Number(row.price) || item.price,
+                                available: isAvail
+                            };
+                        }
+                        return item;
+                    });
+                    renderMenu();
+                }
+                indicator.classList.add('hidden');
+            } catch (err) {
+                console.warn('Tidak dapat memuat status menu dari spreadsheet:', err);
+                indicator.classList.add('hidden');
+            }
+        }
+
+        // Render Grid Menu
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = MENU_ITEMS.map(item => {
+                const isAvail = item.available !== false;
+                return `
+                  <div class="menu-float-card bg-butter-100 rounded-3xl border border-butter-300 overflow-hidden flex flex-col ${!isAvail ? 'opacity-75' : ''}">
+    <!-- Visual Header -->
+    <div class="relative aspect-[4/3] bg-crumble-800 overflow-hidden">
+        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+        
+        <!-- Lapisan gradasi tipis di bawah agar teks subtitle tetap terbaca jelas -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        
+        <span class="absolute bottom-3 left-4 text-[11px] font-bold uppercase tracking-widest text-butter-200 drop-shadow">${item.subtitle}</span>
+        
+        <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm ${
+            isAvail
+                ? 'bg-butter-200 text-crumble-800'
+                : 'bg-red-700 text-white'
+        }">
+            ${isAvail ? 'Available' : 'Sold Out'}
+        </span>
+    </div>
+                        <!-- Card Body -->
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif font-extrabold text-xl text-crumble-800 leading-snug">${item.name}</h3>
+                                <span class="font-extrabold text-crumble-800 text-base shrink-0">${formatRupiah(item.price)}</span>
+                            </div>
+                            <p class="text-xs text-crumble-700 leading-relaxed mb-5 flex-1">${item.desc}</p>
+
+                            ${item.hasToppings && isAvail ? `
+                                <div class="mb-5 p-3.5 rounded-2xl bg-butter-50 border border-butter-300 space-y-2">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-crumble-600">Pilih Add-on Topping:</p>
+                                    ${item.toppings.map(top => `
+                                        <label class="flex items-center justify-between text-xs font-semibold text-crumble-800 cursor-pointer py-1">
+                                            <span class="flex items-center gap-2">
+                                                <input type="checkbox" id="top-${item.id}-${top.id}" value="${top.id}"
+                                                       class="w-4 h-4 accent-crumble-800 rounded">
+                                                <span>${top.name}</span>
+                                            </span>
+                                            <span class="text-crumble-600">+${formatRupiah(top.price)}</span>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <button onclick="addToCart('${item.id}')" ${!isAvail ? 'disabled' : ''}
+                                class="w-full py-3 rounded-full font-bold text-sm transition-all active:scale-95 ${
+                                    isAvail
+                                        ? 'bg-crumble-800 hover:bg-crumble-900 text-butter-50 shadow-md'
+                                        : 'bg-butter-300 text-crumble-700/60 cursor-not-allowed'
+                                }">
+                                ${isAvail ? '+ Tambah ke Keranjang' : 'Sedang Sold Out'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Tambah item ke keranjang (termasuk topping jika ada)
+        function addToCart(itemId) {
+            const product = MENU_ITEMS.find(p => p.id === itemId);
+            if (!product || !product.available) return;
+
+            let selectedToppings = [];
+            let extraPrice = 0;
+
+            if (product.hasToppings && product.toppings) {
+                product.toppings.forEach(top => {
+                    const cb = document.getElementById(`top-${itemId}-${top.id}`);
+                    if (cb && cb.checked) {
+                        selectedToppings.push(top.name);
+                        extraPrice += top.price;
+                        cb.checked = false; // reset checkbox setelah ditambah
+                    }
+                });
+            }
+
+            const toppingLabel = selectedToppings.length > 0 ? selectedToppings.join(', ') : '';
+            const cartKey = `${itemId}|${toppingLabel}`;
+            const unitPrice = product.price + extraPrice;
+
+            const existing = cart.find(c => c.key === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    id: product.id,
+                    name: product.name,
+                    image: product.image,
+                    toppingLabel,
+                    unitPrice,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} ditambahkan!`);
+        }
+
+        function changeQty(key, delta) {
+            const idx = cart.findIndex(c => c.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(key) {
+            cart = cart.filter(c => c.key !== key);
+            updateCartUI();
+        }
+
+        function getCartTotals() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+            return { totalQty, totalPrice };
+        }
+
+        function updateCartUI() {
+            const { totalQty, totalPrice } = getCartTotals();
+
+            document.getElementById('navCartBadge').textContent = totalQty;
+            document.getElementById('cartItemCountText').textContent = `${totalQty} item dipilih`;
+            document.getElementById('cartSubtotal').textContent = formatRupiah(totalPrice);
+            document.getElementById('btnProceedCheckout').disabled = cart.length === 0;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-crumble-700">
+                        <div class="text-5xl mb-3 opacity-60">🧺</div>
+                        <p class="font-bold text-crumble-800">Keranjang masih kosong</p>
+                        <p class="text-xs mt-1 max-w-[210px]">Yuk pilih fudgy brownies &amp; cookies favoritmu di menu.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-butter-50 rounded-2xl p-3.5 border border-butter-300 flex items-center gap-3 shadow-xs">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover rounded-xl mb-4">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-sm text-crumble-800 truncate">${item.name}</h4>
+                        ${item.toppingLabel ? `<p class="text-[11px] font-medium text-crumble-600 truncate">+ ${item.toppingLabel}</p>` : ''}
+                        <p class="text-xs text-crumble-800 font-extrabold mt-0.5">${formatRupiah(item.unitPrice * item.qty)}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQty('${item.key}', -1)" class="w-6 h-6 rounded-full bg-butter-200 hover:bg-butter-300 text-crumble-800 font-bold text-xs flex items-center justify-center">−</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.key}', 1)" class="w-6 h-6 rounded-full bg-crumble-800 hover:bg-crumble-900 text-butter-50 font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeItem('${item.key}')" class="p-2 text-crumble-600 hover:text-red-600 transition-colors" title="Hapus">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Kontrol Drawer Keranjang
+        function openCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        // Kontrol Modal Checkout
+        function openCheckout() {
+            if (cart.length === 0) return;
+            closeCart();
+
+            const { totalPrice } = getCartTotals();
+            document.getElementById('checkoutSummaryList').innerHTML = cart.map(i => `
+                <div class="flex justify-between gap-2">
+                    <span class="truncate">${i.qty}x ${i.name}${i.toppingLabel ? ` (+${i.toppingLabel})` : ''}</span>
+                    <span class="font-bold shrink-0">${formatRupiah(i.unitPrice * i.qty)}</span>
+                </div>
+            `).join('');
+            document.getElementById('checkoutTotal').textContent = formatRupiah(totalPrice);
+
+            document.getElementById('checkoutForm').classList.remove('hidden');
+            document.getElementById('orderConfirmation').classList.add('hidden');
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleAddressField() {
+            const method = document.getElementById('custMethod').value;
+            const addrGroup = document.getElementById('addressGroup');
+            const addrInput = document.getElementById('custAddress');
+            if (method === 'Kirim Kurir / Ojek Online') {
+                addrGroup.classList.remove('hidden');
+                addrInput.required = true;
+            } else {
+                addrGroup.classList.add('hidden');
+                addrInput.required = false;
+            }
+        }
+
+        // Kirim pesanan ke Google Sheets (doPost) & buka WhatsApp
+        async function submitOrder(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+
+            const btn = document.getElementById('btnSubmitOrder');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Menyimpan Pesanan...</span>';
+
+            const { totalPrice } = getCartTotals();
+            const orderId = 'FB-' + Math.floor(1000 + Math.random() * 9000);
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const method = document.getElementById('custMethod').value;
+            const address = method === 'Kirim Kurir / Ojek Online' ? document.getElementById('custAddress').value.trim() : '-';
+            const date = document.getElementById('custDate').value;
+            const note = document.getElementById('custNote').value.trim() || '-';
+
+            const itemsFormatted = cart.map(i => {
+                const topText = i.toppingLabel ? ` [+${i.toppingLabel}]` : '';
+                return `${i.qty}x ${i.name}${topText} (${formatRupiah(i.unitPrice * i.qty)})`;
+            }).join(', ');
+
+           const paymentMethod = document.getElementById('paymentMethod')?.value || 'COD';
+
+            const payload = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                orderId,
+                name,
+                phone,
+                method,
+                address,
+                date,
+                note,
+                items: itemsFormatted,
+                total: totalPrice,
+                payment: paymentMethod
+            };
+            const isDemoMode = !GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_URL_WEB_APP');
+
+           try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error('Gagal mengirim ke Google Sheets:', err);
+            }
+            // Format pesan WhatsApp
+            const waLines = [
+                `Halo *firstbittess*! Saya mau konfirmasi pesanan:`,
+                ``,
+                `*ID Pesanan:* ${orderId}`,
+                `*Nama:* ${name}`,
+                `*No. WA:* ${phone}`,
+                `*Metode:* ${method}`,
+                method === 'Kirim Kurir / Ojek Online' ? `*Alamat:* ${address}` : null,
+                `*Tanggal:* ${date}`,
+                ``,
+                `*Detail Pesanan:*`,
+                ...cart.map(i => `- ${i.qty}x ${i.name}${i.toppingLabel ? ` (+${i.toppingLabel})` : ''} = ${formatRupiah(i.unitPrice * i.qty)}`),
+                ``,
+                `*Total:* ${formatRupiah(totalPrice)}`,
+                note !== '-' ? `*Catatan:* ${note}` : null,
+                ``,
+                `Terima kasih!`
+            ].filter(line => line !== null).join('\n');
+
+            const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waLines)}`;
+
+            document.getElementById('confirmOrderId').textContent = orderId;
+            document.getElementById('confirmName').textContent = name;
+            document.getElementById('confirmTotal').textContent = formatRupiah(totalPrice);
+            document.getElementById('btnConfirmWA').href = waUrl;
+
+            document.getElementById('checkoutForm').classList.add('hidden');
+            document.getElementById('orderConfirmation').classList.remove('hidden');
+
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+
+            cart = [];
+            updateCartUI();
+
+            // Langsung arahkan ke WhatsApp di tab baru
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function resetAndCloseConfirmation() {
+            document.getElementById('checkoutForm').reset();
+            toggleAddressField();
+            closeCheckout();
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
